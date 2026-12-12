@@ -289,10 +289,16 @@ class PillService : Service() {
         when (mode) {
             PillMode.OVER_CUTOUT -> {
                 val rect = topmost!!
-                widthPx = rect.widthPx + dp(58f)
-                heightPx = if (expanded) dp(104f) else maxOf(rect.heightPx + dp(14f), dp(30f))
+                // Terukur di Redmi: rect 56x94px. Pill harus ter-center vertikal
+                // pada kamera dan selebar rect + ruang teks kiri/kanan.
+                widthPx = rect.widthPx + dp(84f)
+                heightPx = if (expanded) dp(104f) else maxOf(rect.heightPx, dp(30f))
                 xPx = (rect.centerXPx - widthPx / 2f).toInt()
-                yPx = rect.top
+                yPx = if (expanded) {
+                    rect.bottom + dp(6f)
+                } else {
+                    rect.top + (rect.heightPx - heightPx) / 2
+                }
                 spacer.layoutParams = LinearLayout.LayoutParams(rect.widthPx, 1)
             }
 
