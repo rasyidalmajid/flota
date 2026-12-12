@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dynamic Island — Fase 0 Spike"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Ukur cutout, uji overlay pill, dan catat perilaku OEM di tiap HP uji."
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#E8E8E8"
+            android:padding="10dp"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/startPillBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Mulai Pill (butuh izin Overlay)" />
+
+        <Button
+            android:id="@+id/stopPillBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stop Pill" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Kalibrasi manual (dp, tersimpan per HP lewat preferensi aplikasi)"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/offsetXLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Geser X: 0 dp" />
+
+        <SeekBar
+            android:id="@+id/offsetXSlider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="160"
+            android:min="-80"
+            android:progress="80" />
+
+        <TextView
+            android:id="@+id/offsetYLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Geser Y: 0 dp" />
+
+        <SeekBar
+            android:id="@+id/offsetYSlider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="120"
+            android:min="0"
+            android:progress="0" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Izin &amp; Pengaturan"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/overlayPermBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Izin Tampil di Atas Aplikasi" />
+
+        <Button
+            android:id="@+id/notifAccessBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Notification Access" />
+
+        <Button
+            android:id="@+id/batteryBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pengaturan Baterai (OEM)" />
+
+        <Button
+            android:id="@+id/appInfoBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Info Aplikasi / Autostart OEM" />
+
+        <Button
+            android:id="@+id/autostartBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Coba Jalan Pintas Autostart OEM" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Data Spike"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/copyDiagBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Salin Diagnostik" />
+
+        <Button
+            android:id="@+id/shareDiagBtn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bagikan Diagnostik" />
+
+        <TextView
+            android:id="@+id/diagText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#F2F2F2"
+            android:fontFamily="monospace"
+            android:padding="10dp"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+</ScrollView>
