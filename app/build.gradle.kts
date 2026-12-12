@@ -36,6 +36,18 @@ android {
     }
 }
 
+// Nama APK publik: flota-<versi>-<buildType>.apk  (mis. flota-0.1.0-spike-debug.apk)
+// AGP 8.13: API VariantOutput baru tidak lagi mengekspos outputFileName,
+// jadi dipakai jalur legacy applicationVariants (masih tersedia di seri 8.x).
+@Suppress("DEPRECATION")
+android.applicationVariants.configureEach outer@{
+    outputs.configureEach {
+        if (this is com.android.build.gradle.api.ApkVariantOutput) {
+            outputFileName = "flota-${this@outer.versionName}-${this@outer.buildType.name}.apk"
+        }
+    }
+}
+
 dependencies {
     testImplementation("junit:junit:4.13.2")
 }

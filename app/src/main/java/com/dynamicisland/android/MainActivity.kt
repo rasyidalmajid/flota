@@ -82,7 +82,7 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.shareDiagBtn).setOnClickListener {
             val send = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, "Dynamic Island Fase 0 — diagnostik ${Build.MODEL}")
+                putExtra(Intent.EXTRA_SUBJECT, "Flota Fase 0 — diagnostik ${Build.MODEL}")
                 putExtra(Intent.EXTRA_TEXT, buildDiagnostic())
             }
             startActivity(Intent.createChooser(send, "Bagikan diagnostik"))

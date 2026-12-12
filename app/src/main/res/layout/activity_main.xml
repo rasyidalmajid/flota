@@ -13,7 +13,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Dynamic Island — Fase 0 Spike"
+            android:text="Flota — Fase 0 Spike"
             android:textSize="22sp"
             android:textStyle="bold" />
 

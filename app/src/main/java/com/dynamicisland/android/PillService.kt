@@ -138,7 +138,7 @@ class PillService : Service() {
         )
         val notification: Notification = Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Dynamic Island spike")
+            .setContentTitle("Flota berjalan")
             .setContentText("Pill aktif — tap untuk membuka pengaturan")
             .setContentIntent(openIntent)
             .setOngoing(true)

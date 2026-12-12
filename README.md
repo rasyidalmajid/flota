@@ -1,4 +1,4 @@
-# Dynamic Island untuk Android
+# Flota — Dynamic Island untuk Android
 
 Versi Android dari konsep Dynamic Island iOS: pill overlay di area kamera yang menampilkan
 status yang sedang berjalan (musik, panggilan, charging, timer, notifikasi ongoing, dll.)
