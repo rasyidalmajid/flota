@@ -7,8 +7,8 @@ class CutoutProfileTest {
 
     @Test
     fun `punch hole kecil di tengah diklasifikasikan OVER_CUTOUT`() {
-        // Redmi Note 12 Pro 5G: lubang kecil di tengah atas, layar 1080px @ density ~2.75-3.
-        val rects = listOf(CutoutRectPx(left = 485, top = 0, right = 595, bottom = 110))
+        // Terukur asli di Redmi Note 12 Pro 5G (HyperOS): 56x94px @ density 2.75, center X 540px.
+        val rects = listOf(CutoutRectPx(left = 512, top = 0, right = 568, bottom = 94))
         assertEquals(
             PillMode.OVER_CUTOUT,
             CutoutProfile.classify(screenWidthPx = 1080, density = 2.75f, rects = rects),

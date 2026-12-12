@@ -9,8 +9,16 @@ Tanggal ukur pertama: 12 Des 2026. Sumber: `text.txt` + screenshot aplikasi spik
 
 - Model / fingerprint: `22101316G` (ruby_global), `OS2.0.17.0.UMOMIXM`, Android 14 / API 34
 - Ukuran layar & density: 1080px lebar terukur, density 2.75 (440 dpi), refresh terbaca 60 Hz
-- Cutout boundingRects (px & dp): **kosong (0 rect)** dari insets activity; safe top 0. Inset atas terbaca 94px.
-- Mode terdeteksi (`OVER_CUTOUT` diharapkan): **`FLOATING_TOP`** — fallback, bukan pengukuran kamera.
+- Cutout boundingRects (px & dp):
+  - Ronde 1: **kosong (0 rect)** dari listener insets activity; safe top 0. Inset atas terbaca 94px.
+  - Ronde 2 (APK dengan diagnostik alternatif): **L512 T0 R568 B94 = 56×94px (20,4×34,2dp)**,
+    center X 540px (tengah layar 1080), center Y 47px — dari `rootWindowInsets` realtime
+    **dan** `Display.getCutout()`. Dikonfirmasi path framework `M 0,0 H -28 V 94 H 28 V 0 H 0 Z`
+    dan WindowMetrics cutout inset atas 94px visible.
+  - Kesimpulan: rect ada; yang kosong adalah tangkapan listener insets awal. Sumber yang benar =
+    `Display.getCutout()` (API 31+) / rootWindowInsets realtime. PillService diperbaiki memakai itu.
+- Mode terdeteksi (`OVER_CUTOUT` diharapkan): ronde 1 `FLOATING_TOP` (fallback); dengan rect asli
+  20,4×34,2dp klasifikator harus menghasilkan `OVER_CUTOUT` (diverifikasi unit test memakai rect ini).
 - Offset kalibrasi final (dx, dy dp): 0, 0 (belum dikalibrasi)
 - Screenshot: `Screenshot_2026-12-12-14-05-03-099_com.dynamicisland.android.jpg` (di Downloads, tidak di-commit)
   - Pill terukur dari piksel: x 251–827 (lebar 576px = 209dp), y 22–120px, center X 539px (layar 1080px → meleset 1px).

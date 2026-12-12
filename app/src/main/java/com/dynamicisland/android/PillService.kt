@@ -252,14 +252,34 @@ class PillService : Service() {
         }
     }
 
+    /**
+     * Rect cutout terkini. Di HyperOS, insets listener overlay bisa kosong,
+     * sedangkan Display.getCutout() (API 31+) mengembalikan rect yang benar
+     * (terukur di Redmi: L512 T0 R568 B94). Fallback ke rect dari listener.
+     */
+    @Suppress("DEPRECATION")
+    private fun currentCutoutRects(): List<CutoutRectPx> {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val cutout = windowManager.defaultDisplay?.cutout
+            if (cutout != null && cutout.boundingRects.isNotEmpty()) {
+                return cutout.boundingRects.map { rect ->
+                    CutoutRectPx(rect.left, rect.top, rect.right, rect.bottom)
+                }
+            }
+        }
+        return lastCutoutRects
+    }
+
     private fun updateLayout() {
         if (!::root.isInitialized || !attached) return
         val density = resources.displayMetrics.density
         fun dp(value: Float) = (value * density).toInt()
         val screenWidth = screenWidthPx()
-        val mode = CutoutProfile.classify(screenWidth, density, lastCutoutRects)
+        val rects = currentCutoutRects()
+        if (rects.isNotEmpty()) lastCutoutRects = rects
+        val mode = CutoutProfile.classify(screenWidth, density, rects)
         val calibration = Calibration.get(this)
-        val topmost = CutoutProfile.topmost(lastCutoutRects)
+        val topmost = CutoutProfile.topmost(rects)
 
         val widthPx: Int
         val heightPx: Int

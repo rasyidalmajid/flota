@@ -131,18 +131,39 @@ class MainActivity : Activity() {
         offsetYLabel.text = "Geser Y: $dyDp dp"
     }
 
+    /**
+     * Terukur di Redmi (HyperOS): rect dari listener insets awal bisa kosong,
+     * sedangkan Display.getCutout() / rootWindowInsets realtime benar.
+     * Urutan sumber: insets listener -> Display.getCutout() (API 31+) -> rootWindowInsets.
+     */
+    @Suppress("DEPRECATION")
+    private fun currentDisplayCutout(): android.view.DisplayCutout? {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            windowManager.defaultDisplay?.cutout?.let { return it }
+        }
+        return window.decorView.rootWindowInsets?.displayCutout
+    }
+
     private fun captureInsets(insets: WindowInsets) {
         @Suppress("DEPRECATION")
         lastInsetTopPx = insets.systemWindowInsets.top
         val cutout = insets.displayCutout
-        if (cutout != null) {
+        if (cutout != null && cutout.boundingRects.isNotEmpty()) {
             lastSafeTopPx = cutout.safeInsetTop
             lastCutoutRects = cutout.boundingRects.map { rect ->
                 CutoutRectPx(rect.left, rect.top, rect.right, rect.bottom)
             }
         } else {
-            lastSafeTopPx = 0
-            lastCutoutRects = emptyList()
+            val fallback = currentDisplayCutout()
+            if (fallback != null && fallback.boundingRects.isNotEmpty()) {
+                lastSafeTopPx = fallback.safeInsetTop
+                lastCutoutRects = fallback.boundingRects.map { rect ->
+                    CutoutRectPx(rect.left, rect.top, rect.right, rect.bottom)
+                }
+            } else {
+                lastSafeTopPx = 0
+                lastCutoutRects = emptyList()
+            }
         }
     }
 
@@ -170,6 +191,8 @@ class MainActivity : Activity() {
 
     private fun refresh() {
         if (!::statusText.isInitialized) return
+        // Baca ulang dari rootWindowInsets realtime — sumber yang terbukti benar di HyperOS.
+        window.decorView.rootWindowInsets?.let { captureInsets(it) }
         val overlay = Settings.canDrawOverlays(this)
         val notifListener = isNotificationListenerEnabled()
         val battery = isIgnoringBatteryOptimizations()
