@@ -222,6 +222,9 @@ class MainActivity : Activity() {
                 appendLine("Center X   : ${topmost.centerXPx} px")
             }
             appendLine()
+            appendLine("=== CUTOUT SUMBER ALTERNATIF ===")
+            append(buildAlternativeCutoutDiagnostic(metrics.density))
+            appendLine()
             appendLine("=== MEMORY ===")
             appendLine("Total RAM  : ${memory.totalMem / (1024 * 1024)} MB")
             appendLine("Avail RAM  : ${memory.availMem / (1024 * 1024)} MB")
@@ -235,6 +238,70 @@ class MainActivity : Activity() {
             appendLine("=== CALIBRATION ===")
             val offset = Calibration.get(this@MainActivity)
             append("dx=${offset.dxDp}dp dy=${offset.dyDp}dp")
+        }
+    }
+
+    /**
+     * Fase 0 di Redmi/HyperOS: insets activity tidak mengembalikan boundingRects.
+     * Fungsi ini mengumpulkan sumber pengukuran lain agar ronde berikutnya bisa
+     * membandingkan: rootWindowInsets realtime, Display.getCutout(),
+     * WindowMetrics insets, dan config cutout dari framework.
+     */
+    @Suppress("DEPRECATION")
+    private fun buildAlternativeCutoutDiagnostic(density: Float): String {
+        fun formatRects(rects: List<android.graphics.Rect>): String =
+            if (rects.isEmpty()) "(kosong)" else rects.joinToString("; ") { rect ->
+                "L=${rect.left} T=${rect.top} R=${rect.right} B=${rect.bottom} " +
+                    "(${rect.width()}x${rect.height()}px, " +
+                    "${rect.width() / density} x ${rect.height() / density} dp)"
+            }
+
+        return buildString {
+            val rootCutout = window.decorView.rootWindowInsets?.displayCutout
+            appendLine("rootWindowInsets      : ${rootCutout?.let { formatRects(it.boundingRects) } ?: "null"}")
+            if (rootCutout != null) {
+                appendLine(
+                    "  safe L/T/R/B          : ${rootCutout.safeInsetLeft}/${rootCutout.safeInsetTop}/" +
+                        "${rootCutout.safeInsetRight}/${rootCutout.safeInsetBottom} px"
+                )
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val displayCutout = windowManager.defaultDisplay?.cutout
+                appendLine("Display.getCutout()   : ${displayCutout?.let { formatRects(it.boundingRects) } ?: "null"}")
+            } else {
+                appendLine("Display.getCutout()   : (butuh API 31+)")
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                val typeInsets = windowManager.currentWindowMetrics.windowInsets
+                val cutoutInsets = typeInsets.getInsets(WindowInsets.Type.displayCutout())
+                appendLine(
+                    "WindowMetrics cutout  : L=${cutoutInsets.left} T=${cutoutInsets.top} " +
+                        "R=${cutoutInsets.right} B=${cutoutInsets.bottom} px, " +
+                        "visible=${typeInsets.isVisible(WindowInsets.Type.displayCutout())}"
+                )
+            }
+
+            val statusBarHeightId = resources.getIdentifier("status_bar_height", "dimen", "android")
+            val statusBarHeight = if (statusBarHeightId != 0) {
+                resources.getDimensionPixelSize(statusBarHeightId)
+            } else {
+                -1
+            }
+            appendLine("status_bar_height     : $statusBarHeight px")
+
+            val cutoutConfigId = resources.getIdentifier(
+                "config_mainBuiltInDisplayCutout",
+                "string",
+                "android",
+            )
+            val cutoutConfig = if (cutoutConfigId != 0) {
+                runCatching { resources.getString(cutoutConfigId) }.getOrNull()
+            } else {
+                null
+            }
+            appendLine("framework cutout path : ${cutoutConfig ?: "(tidak terbaca)"}")
         }
     }
 

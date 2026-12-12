@@ -5,17 +5,25 @@ Tiap HP punya satu seksi; jangan mencampur data antar-model.
 
 ## Redmi Note 12 Pro 5G — Android 14 / HyperOS
 
-- Model / fingerprint:
-- Ukuran layar & density:
-- Cutout boundingRects (px & dp):
-- Mode terdeteksi (`OVER_CUTOUT` diharapkan):
-- Offset kalibrasi final (dx, dy dp):
-- Screenshot: (tautan file)
-- Autostart: label menu persis =
-- Battery: label menu persis =
-- Pop-up background: label menu persis =
-- Service dibunuh setelah swipe Recents? Ya/Tidak, setelah berapa lama:
+Tanggal ukur pertama: 12 Des 2026. Sumber: `text.txt` + screenshot aplikasi spike.
+
+- Model / fingerprint: `22101316G` (ruby_global), `OS2.0.17.0.UMOMIXM`, Android 14 / API 34
+- Ukuran layar & density: 1080px lebar terukur, density 2.75 (440 dpi), refresh terbaca 60 Hz
+- Cutout boundingRects (px & dp): **kosong (0 rect)** dari insets activity; safe top 0. Inset atas terbaca 94px.
+- Mode terdeteksi (`OVER_CUTOUT` diharapkan): **`FLOATING_TOP`** — fallback, bukan pengukuran kamera.
+- Offset kalibrasi final (dx, dy dp): 0, 0 (belum dikalibrasi)
+- Screenshot: `Screenshot_2026-12-12-14-05-03-099_com.dynamicisland.android.jpg` (di Downloads, tidak di-commit)
+  - Pill terukur dari piksel: x 251–827 (lebar 576px = 209dp), y 22–120px, center X 539px (layar 1080px → meleset 1px).
+  - Penyebab Y: inset atas di service terbaca 0, jadi Y = offset floating 8dp. Terlihat pas kebetulan, **bukan** bukti center punch-hole ditemukan.
+- Izin saat ukur: Overlay = YA, Notification Access = BELUM, Battery exempt = BELUM.
+- Autostart: label menu persis = (belum dicatat)
+- Battery: label menu persis = (belum dicatat)
+- Pop-up background: label menu persis = (belum dicatat)
+- Service dibunuh setelah swipe Recents? Ya/Tidak, setelah berapa lama: (belum diuji)
 - Catatan lain:
+  - RAM total 7551 MB, avail 2937 MB.
+  - Investigasi lanjutan: diagnostik ditambah sumber alternatif (`rootWindowInsets` realtime,
+    `Display.getCutout()`, WindowMetrics insets, path cutout framework) untuk ronde ukur berikutnya.
 
 ## Itel S23 — Android 13 / itel OS
 
