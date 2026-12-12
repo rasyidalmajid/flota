@@ -267,6 +267,16 @@ class PillService : Service() {
                 }
             }
         }
+        // Android 11 (Infinix Smart 6): Display.getCutout() belum ada.
+        // Baca rootWindowInsets dari view yang sudah terpasang sebagai fallback.
+        if (::root.isInitialized) {
+            val cutout = root.rootWindowInsets?.displayCutout
+            if (cutout != null && cutout.boundingRects.isNotEmpty()) {
+                return cutout.boundingRects.map { rect ->
+                    CutoutRectPx(rect.left, rect.top, rect.right, rect.bottom)
+                }
+            }
+        }
         return lastCutoutRects
     }
 
