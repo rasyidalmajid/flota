@@ -1,0 +1,17 @@
+# Normalisasi line ending: file teks LF di repo, checkout menyesuaikan OS.
+* text=auto
+
+# Skrip Windows harus CRLF saat checkout.
+*.bat text eol=crlf
+
+# Wrapper Unix harus tetap LF agar bisa dieksekusi.
+gradlew text eol=lf
+
+# Biner — jangan disentuh normalisasi teks.
+*.jar binary
+*.apk binary
+*.aab binary
+*.png binary
+*.jpg binary
+*.keystore binary
+*.jks binary
