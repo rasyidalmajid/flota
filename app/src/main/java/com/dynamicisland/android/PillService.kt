@@ -291,7 +291,9 @@ class PillService : Service() {
                 val rect = topmost!!
                 // Terukur di Redmi: rect 56x94px. Pill harus ter-center vertikal
                 // pada kamera dan selebar rect + ruang teks kiri/kanan.
-                widthPx = rect.widthPx + dp(84f)
+                // 104dp (bukan 84dp): di 84dp teks jam "16:21" terpotong jadi "16:2"
+                // karena ruang kiri hanya ~76px untuk 5 karakter @13sp (teramati di screenshot Fase 0).
+                widthPx = rect.widthPx + dp(104f)
                 heightPx = if (expanded) dp(104f) else maxOf(rect.heightPx, dp(30f))
                 xPx = (rect.centerXPx - widthPx / 2f).toInt()
                 yPx = if (expanded) {

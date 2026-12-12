@@ -17,12 +17,17 @@ Tanggal ukur pertama: 12 Des 2026. Sumber: `text.txt` + screenshot aplikasi spik
     dan WindowMetrics cutout inset atas 94px visible.
   - Kesimpulan: rect ada; yang kosong adalah tangkapan listener insets awal. Sumber yang benar =
     `Display.getCutout()` (API 31+) / rootWindowInsets realtime. PillService diperbaiki memakai itu.
-- Mode terdeteksi (`OVER_CUTOUT` diharapkan): ronde 1 `FLOATING_TOP` (fallback); dengan rect asli
-  20,4×34,2dp klasifikator harus menghasilkan `OVER_CUTOUT` (diverifikasi unit test memakai rect ini).
-- Offset kalibrasi final (dx, dy dp): 0, 0 (belum dikalibrasi)
-- Screenshot: `Screenshot_2026-12-12-14-05-03-099_com.dynamicisland.android.jpg` (di Downloads, tidak di-commit)
-  - Pill terukur dari piksel: x 251–827 (lebar 576px = 209dp), y 22–120px, center X 539px (layar 1080px → meleset 1px).
-  - Penyebab Y: inset atas di service terbaca 0, jadi Y = offset floating 8dp. Terlihat pas kebetulan, **bukan** bukti center punch-hole ditemukan.
+- Mode terdeteksi (`OVER_CUTOUT` diharapkan): ronde 1 `FLOATING_TOP` (fallback); ronde 3 **`OVER_CUTOUT`**
+  dengan 1 rect terbaca di seksi utama diagnostik (diverifikasi unit test memakai rect asli ini).
+- Offset kalibrasi final (dx, dy dp): **0, 0 — tidak perlu kalibrasi manual di ruby.**
+- Screenshot:
+  - Ronde 1: `Screenshot_2026-12-12-14-05-03-099_com.dynamicisland.android.jpg`
+    Pill x 251–827 (576px = 209dp), y 22–120px, center X 539px. Y dari offset floating 8dp (inset service 0) — pas kebetulan.
+  - Ronde 3: `Screenshot_2026-12-12-16-21-23-736_com.dynamicisland.android.jpg`
+    Pill terukur dari piksel: x 396–682 (**286px = 104dp**), y 0–93px (**93px ≈ 34dp**),
+    center **(539, 46,5)** vs center rect kamera **(540, 47)** → delta **−1px / −0,5px**. **Lolos pixel-perfect.**
+    Catatan visual: teks jam terpotong `16:2` (ruang kiri ~76px < kebutuhan ~85px @13sp) →
+    lebar ekstra pill dinaikkan 84dp → 104dp di kode.
 - Izin saat ukur: Overlay = YA, Notification Access = BELUM, Battery exempt = BELUM.
 - Autostart: label menu persis = (belum dicatat)
 - Battery: label menu persis = (belum dicatat)
